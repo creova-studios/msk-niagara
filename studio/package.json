@@ -10,7 +10,7 @@
     "start": "sanity start"
   },
   "dependencies": {
-    "sanity": "^6.9.1",
+    "sanity": "^6.27.0",
     "@sanity/vision": "^6.9.1",
     "react": "^19.2.2",
     "react-dom": "^19.2.2",
