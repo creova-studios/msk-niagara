@@ -7,6 +7,7 @@
  * timeline is not carried over — the real timeline lives on /timeline.
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo } from 'react';
 import { ArrowRight, ExternalLink, Users } from 'lucide-react';
 import { sanitizeUrl } from '../utils/security';
@@ -47,13 +48,13 @@ export function Partnership() {
               ? en ? 'Academic Partner' : 'Partenaire académique'
               : en ? 'Community Partner' : 'Partenaire communautaire',
           url: p.website ?? '',
-          logo: urlForImage(p.logo)?.width(240).url() ?? '',
+          logo: urlForImage(p.logo, 240) ?? '',
         })),
     [rawPartners, language, en]
   );
   const funder = useMemo(() => {
     const f = (rawPartners ?? []).find((p) => p.category === 'funder');
-    return f ? { name: pickLocale(f.name, language), logo: urlForImage(f.logo)?.width(200).url() } : null;
+    return f ? { name: pickLocale(f.name, language), logo: urlForImage(f.logo, 200) } : null;
   }, [rawPartners, language]);
 
   const coDirectors = useMemo(
@@ -64,7 +65,7 @@ export function Partnership() {
         role: pickLocale(m.role, language),
         institution: pickLocale(m.institution, language),
         bio: pickLocale(m.bio, language),
-        image: urlForImage(m.image)?.width(240).height(240).url(),
+        image: urlForImage(m.image, 240, 240),
       })),
     [rawCoDirectors, language]
   );
@@ -120,7 +121,7 @@ export function Partnership() {
       {/* ── HERO ── */}
       <section className="relative isolate overflow-hidden bg-teal-600 py-20 md:py-28">
         <img
-          src="/campus/st-catharines-birdseye.jpg"
+          src={publicAsset('/campus/st-catharines-birdseye.jpg')}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"

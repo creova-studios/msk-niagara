@@ -1,5 +1,4 @@
-import { client } from './client.mjs';
-
+import { runMigration } from './runMigration.mjs';
 const HUB_SLUG = {
   'Childhood and Growing Up Hub': 'childhood',
   'Health Literacy Hub': 'health',
@@ -19,8 +18,8 @@ function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-async function run() {
-  console.log(`Migrating ${projects.length} research projects...`);
+export async function migrate({ writeDocument, log = () => {} }) {
+  log(`Migrating ${projects.length} research projects...`);
   for (const p of projects) {
     const doc = {
       _id: `researchProject-${slugify(p.title)}`,
@@ -41,13 +40,10 @@ async function run() {
       keyFocus: p.keyFocus.map((k, idx) => ({ _type: 'localeString', _key: `k${idx}`, en: k, fr: p.keyFocusFr[idx] })),
       featured: !!p.featured,
     };
-    await client.createOrReplace(doc);
-    console.log(`✓ ${p.title}`);
+    await writeDocument(doc);
+    log(`✓ ${p.title}`);
   }
-  console.log('Done.');
+  log('Done.');
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

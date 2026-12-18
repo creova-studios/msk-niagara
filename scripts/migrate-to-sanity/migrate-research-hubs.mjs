@@ -1,6 +1,4 @@
-import { client } from './client.mjs';
-import { uploadPublicImage } from './uploadImage.mjs';
-
+import { runMigration } from './runMigration.mjs';
 // Source of truth: src/app/pages/HubDetail.tsx `hubs` object, as it existed
 // at migration time. Deterministic _id per hub (researchHub-<slug>) makes
 // this script safe to re-run.
@@ -82,8 +80,8 @@ const hubs = [
   },
 ];
 
-async function run() {
-  console.log(`Migrating ${hubs.length} research hubs...`);
+export async function migrate({ writeDocument, uploadPublicImage, log = () => {} }) {
+  log(`Migrating ${hubs.length} research hubs...`);
   for (const hub of hubs) {
     const coverImage = await uploadPublicImage(hub.image);
     const doc = {
@@ -95,26 +93,19 @@ async function run() {
       color: hub.color,
       icon: hub.icon,
       order: hub.order,
-      objectives: hub.objectives.map((o) => ({ _type: 'localeString', _key: cryptoRandomKey(), ...o })),
-      highlightProjects: hub.highlightProjects.map((p) => ({
+      objectives: hub.objectives.map((o, index) => ({ _type: 'localeString', _key: `objective${index}`, ...o })),
+      highlightProjects: hub.highlightProjects.map((p, index) => ({
         _type: 'highlightProject',
-        _key: cryptoRandomKey(),
+        _key: `project${index}`,
         title: { en: p.titleEn, fr: p.titleFr },
         description: { en: p.descEn, fr: p.descFr },
       })),
       ...(coverImage ? { coverImage } : {}),
     };
-    await client.createOrReplace(doc);
-    console.log(`✓ ${hub.nameEn} (${doc._id})`);
+    await writeDocument(doc);
+    log(`✓ ${hub.nameEn} (${doc._id})`);
   }
-  console.log('Done.');
+  log('Done.');
 }
 
-function cryptoRandomKey() {
-  return Math.random().toString(36).slice(2, 10);
-}
-
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

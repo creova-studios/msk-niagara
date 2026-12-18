@@ -36,3 +36,6 @@ Thumbs.db
 # Except gstack pregate config (must be on origin/main for gstack-pregate to read)
 !.gstack/pregate.json
 .claude/skills/gstack/
+
+# GitHub Pages build output
+/dist-pages/

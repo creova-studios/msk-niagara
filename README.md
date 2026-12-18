@@ -10,6 +10,14 @@
 
 A comprehensive bilingual (English/French) website for a transnational university-community research partnership committed to fostering social justice through collaborative research.
 
+## Standalone site on GitHub Pages
+
+Use Node.js 22.18 or newer. Run `npm ci` and `npm run dev` for local development. Run `npm run build:pages` for the deployable `dist-pages/` output. The Pages build serves the site under `/msk-niagara/` and generates entry files for the English and French routes so bookmarked pages open on a static host.
+
+The standalone build uses the bilingual records in `scripts/migrate-to-sanity/` and the checked-in files under `public/`. It compiles with no credentials. Review those records against the current partnership content before promoting the preview. The Pages build asks search engines to leave the preview out of search results.
+
+The GitHub Actions workflow on `site/github-pages` builds and uploads the Pages artifact. To enable publication, add `site/github-pages` to the existing `github-pages` environment's allowed deployment branches, set the repository Actions variable `PUBLISH_STANDALONE_PAGES` to `true`, and re-run the workflow or push a new commit to this branch. The repository already uses GitHub Actions as its Pages source. The Pages deployment uses the default GitHub URL.
+
 ---
 
 ## 📋 Table of Contents

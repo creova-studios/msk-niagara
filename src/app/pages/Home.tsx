@@ -7,7 +7,7 @@
  * 1. Hero              — eyebrow, serif headline, lede, two CTAs, partnership photo
  * 2. About             — partnership summary + four numbered goals
  * 3. Governance        — Implementation Council composition
- * 4. Research Hubs     — three hub cards (Ochre / Sage / Terracotta)
+ * 4. Research Hubs     — interactive hub explorer (Ochre / Sage / Terracotta)
  * 5. Network band      — live counts from the CMS (teal band)
  * 6. Featured projects — CMS-driven
  * 7. Community partners— CMS-driven
@@ -22,10 +22,12 @@
  * Fully bilingual (EN/FR); land acknowledgment lives in the global footer.
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo } from 'react';
 import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Link } from '../components/LocalizedLink';
+import { ResearchHubExplorer } from '../components/ResearchHubExplorer';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Container, HUB_STYLE, SectionHeading, hubKeyFor, type HubKey } from '../components/brand';
 import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
@@ -72,7 +74,7 @@ export function Home() {
         id: m._id,
         name: m.name,
         title: pickLocale(m.role, language),
-        image: urlForImage(m.image)?.width(200).height(200).url(),
+        image: urlForImage(m.image, 200, 200),
       })),
     [rawCoDirectors, language]
   );
@@ -224,7 +226,7 @@ export function Home() {
 
           <div className="relative">
             <img
-              src="/community/researcher-networking-postgathering.jpg"
+              src={publicAsset('/community/researcher-networking-postgathering.jpg')}
               alt={
                 en
                   ? 'MSK researchers and community partners gathered after a partnership event'
@@ -339,31 +341,7 @@ export function Home() {
                 : 'S’attaquer aux inégalités systémiques grâce à des pôles de recherche dirigés par la communauté et adaptés aux dynamiques socioculturelles propres à la région de Niagara.'
             }
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {hubs.map((hub) => {
-              const s = HUB_STYLE[hub.key];
-              return (
-                <Link
-                  key={hub.key}
-                  to={s.href}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className={`h-1 ${s.solid}`} aria-hidden="true" />
-                  <div className="flex flex-1 flex-col p-7">
-                    <span className={`mb-5 inline-flex w-fit rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${s.chip}`}>
-                      {en ? 'Hub' : 'Pôle'} {s.number}
-                    </span>
-                    <h3 className="mb-3">{hub.title}</h3>
-                    <p className="!mb-0 text-sm leading-relaxed">{hub.desc}</p>
-                  </div>
-                  <div className="flex items-center gap-2 border-t border-stone-100 px-7 py-4 text-sm font-semibold text-teal-700">
-                    {en ? 'Explore Hub' : 'Explorer le pôle'}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <ResearchHubExplorer hubs={hubs} projects={projects ?? []} />
         </Container>
       </section>
 

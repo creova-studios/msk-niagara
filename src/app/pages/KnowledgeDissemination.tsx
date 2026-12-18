@@ -1,3 +1,4 @@
+import { publicAsset } from '../utils/publicAsset';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -287,7 +288,7 @@ export function KnowledgeDissemination() {
             {/* Photo panel */}
             <div className="relative h-72 lg:h-80 overflow-hidden group">
               <img
-                src="/community/researcher-presenting-brocku.jpg"
+                src={publicAsset('/community/researcher-presenting-brocku.jpg')}
                 alt="MSK researcher presenting research findings on anti-racism and inclusion to a diverse community audience at Brock University"
                 className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />

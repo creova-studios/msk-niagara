@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { sanityClient } from './client';
 
+async function fetchContent<T>(query: string, params: Record<string, unknown>) {
+  if (sanityClient) return sanityClient.fetch<T>(query, params);
+  const { repositoryQuery } = await import('./repositoryQuery');
+  return repositoryQuery<T>(query, params);
+}
+
 interface UseSanityQueryResult<T> {
   data: T | undefined;
   loading: boolean;
@@ -22,8 +28,7 @@ export function useSanityQuery<T>(query: string, params: Record<string, unknown>
     setLoading(true);
     setError(null);
 
-    sanityClient
-      .fetch<T>(query, params)
+    fetchContent<T>(query, params)
       .then((result) => {
         if (!cancelled) {
           setData(result);

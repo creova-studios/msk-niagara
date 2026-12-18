@@ -80,7 +80,7 @@ export function Media() {
         category: p.category ?? '',
         year: p.year ?? '',
         aspect: p.aspect ?? 'square',
-        thumbnail: urlForImage(p.thumbnail)?.width(800).url() ?? '',
+        thumbnail: urlForImage(p.thumbnail, 800) ?? '',
       })),
     [rawPhotos]
   );
@@ -103,7 +103,7 @@ export function Media() {
         views: v.views ?? 0,
         description: v.description?.en ?? '',
         descriptionFr: v.description?.fr ?? '',
-        thumbnail: urlForImage(v.thumbnail)?.width(800).url() ?? '',
+        thumbnail: urlForImage(v.thumbnail, 800) ?? '',
         videoUrl: v.videoUrl ?? '',
       })),
     [rawVideos]

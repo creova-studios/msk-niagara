@@ -9,6 +9,7 @@
  * layout is implemented with the brand tokens (teal, ink, hub accents).
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo, useState } from 'react';
 import { Building2, GraduationCap, Mail, Target, User } from 'lucide-react';
 import { sanitizeEmail } from '../utils/security';
@@ -42,10 +43,10 @@ interface MemberView {
 }
 
 const MOSAIC = [
-  { src: '/community/bilateral-conversation-yellow-glasses.jpg', alt: 'Community participant and researcher in discussion at an MSK event' },
-  { src: '/community/researcher-presenting-brocku.jpg', alt: 'Researcher presenting findings to a community audience at Brock University' },
-  { src: '/community/researcher-networking-postgathering.jpg', alt: 'Researcher in conversation with attendees after an event' },
-  { src: '/community/researcher-greeting-attendees.jpg', alt: 'Researcher welcoming event attendees' },
+  { src: publicAsset('/community/bilateral-conversation-yellow-glasses.jpg'), alt: 'Community participant and researcher in discussion at an MSK event' },
+  { src: publicAsset('/community/researcher-presenting-brocku.jpg'), alt: 'Researcher presenting findings to a community audience at Brock University' },
+  { src: publicAsset('/community/researcher-networking-postgathering.jpg'), alt: 'Researcher in conversation with attendees after an event' },
+  { src: publicAsset('/community/researcher-greeting-attendees.jpg'), alt: 'Researcher welcoming event attendees' },
 ];
 
 export function MemberBios() {
@@ -78,7 +79,7 @@ export function MemberBios() {
         isHubLeader: m.isHubLeader,
         isProjectLeader: m.isProjectLeader,
         projectLeaderTitle: pickLocale(m.projectLeaderTitle, language),
-        image: urlForImage(m.image)?.width(400).url(),
+        image: urlForImage(m.image, 400),
         bio: pickLocale(m.bio, language),
       })),
     [rawMembers, language]

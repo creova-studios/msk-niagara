@@ -10,6 +10,7 @@ import { PageTransition } from './components/PageTransition';
 import { ScrollToTop } from './components/ScrollToTop';
 
 import { Suspense, lazy, type ReactElement } from 'react';
+import { sitePaths } from './utils/sitePaths';
 import { PageLoader } from './components/PageLoader';
 
 // Page Components (Lazy Loaded)
@@ -36,20 +37,20 @@ const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.N
 // routes both namespaces are generated from; /studio and the 404 catch-all
 // are deliberately outside it (see below).
 const CONTENT_ROUTES: { path: string; element: ReactElement }[] = [
-  { path: '/', element: <Home /> },
-  { path: '/about/partnership', element: <Partnership /> },
-  { path: '/about/hubs', element: <ResearchHubs /> },
-  { path: '/about/hubs/:hubId', element: <HubDetail /> },
-  { path: '/about/members', element: <MemberBios /> },
-  { path: '/partners', element: <Partners /> },
-  { path: '/research/projects', element: <ResearchProjects /> },
-  { path: '/research/knowledge', element: <KnowledgeDissemination /> },
-  { path: '/community', element: <Community /> },
-  { path: '/timeline', element: <Timeline /> },
-  { path: '/privacy-policy', element: <PrivacyPolicy /> },
-  { path: '/help', element: <HelpCenter /> },
-  { path: '/media', element: <Media /> },
-  { path: '/donate', element: <Donate /> },
+  { path: sitePaths.home, element: <Home /> },
+  { path: sitePaths.partnership, element: <Partnership /> },
+  { path: sitePaths.hubs, element: <ResearchHubs /> },
+  { path: sitePaths.hub, element: <HubDetail /> },
+  { path: sitePaths.members, element: <MemberBios /> },
+  { path: sitePaths.partners, element: <Partners /> },
+  { path: sitePaths.projects, element: <ResearchProjects /> },
+  { path: sitePaths.knowledge, element: <KnowledgeDissemination /> },
+  { path: sitePaths.community, element: <Community /> },
+  { path: sitePaths.timeline, element: <Timeline /> },
+  { path: sitePaths.privacy, element: <PrivacyPolicy /> },
+  { path: sitePaths.help, element: <HelpCenter /> },
+  { path: sitePaths.media, element: <Media /> },
+  { path: sitePaths.donate, element: <Donate /> },
 ];
 
 /**
@@ -82,7 +83,7 @@ function AppContent() {
               {CONTENT_ROUTES.map(({ path, element }) => (
                 <Route key={`fr:${path}`} path={path === '/' ? '/fr' : `/fr${path}`} element={element} />
               ))}
-              <Route path="/studio" element={<StudioRedirect />} />
+              {import.meta.env.MODE !== 'pages' && <Route path="/studio" element={<StudioRedirect />} />}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
@@ -105,7 +106,7 @@ function AppContent() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <LanguageProvider>
           <AppContent />
         </LanguageProvider>

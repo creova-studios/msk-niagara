@@ -1,19 +1,45 @@
-import { defineConfig } from 'vite'
-import path from 'path'
+import { defineConfig, type Plugin } from 'vite'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+function repositoryContent(): Plugin {
+  const moduleId = 'virtual:repository-content';
+  const resolvedId = `\0${moduleId}`;
+
+  return {
+    name: 'repository-content',
+    resolveId(id) {
+      if (id === moduleId) return resolvedId;
+    },
+    async load(id) {
+      if (id !== resolvedId) return;
+      const source = new URL('./scripts/pages/content.mjs', import.meta.url);
+      const { loadRepositoryContent } = await import(source.href);
+      return `export default ${JSON.stringify(await loadRepositoryContent())}`;
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/msk-niagara/' : '/',
+  build: {
+    outDir: mode === 'pages' ? 'dist-pages' : 'dist',
+  },
   plugins: [
-    // The React and Tailwind plugins are both required for Make, even if
-    // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    repositoryContent(),
+    {
+      name: 'pages-preview-metadata',
+      transformIndexHtml(html) {
+        if (mode === 'pages') return html.replace('content="index, follow"', 'content="noindex, follow"');
+      },
+    },
   ],
   resolve: {
     alias: {
-      // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   server: {
@@ -28,4 +54,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

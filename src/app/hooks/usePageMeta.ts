@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router';
 import { useEffect } from 'react';
 import { isFrenchPath, stripLangPrefix } from '../utils/i18nPath';
 
@@ -36,6 +37,8 @@ function upsertLinkTag(rel: string, hreflang: string, href: string) {
  * language as though it were the whole site.
  */
 export function usePageMeta(title: string, description?: string) {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     document.title = title;
 
@@ -48,17 +51,17 @@ export function usePageMeta(title: string, description?: string) {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
 
-    const bare = stripLangPrefix(window.location.pathname);
+    const bare = stripLangPrefix(pathname);
     const enPath = bare;
     const frPath = bare === '/' ? '/fr' : `/fr${bare}`;
-    const currentPath = isFrenchPath(window.location.pathname) ? frPath : enPath;
+    const currentPath = isFrenchPath(pathname) ? frPath : enPath;
 
     const canonicalUrl = `${PRODUCTION_ORIGIN}${currentPath}`;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', canonicalUrl);
 
-    const currentLocale = isFrenchPath(window.location.pathname) ? 'fr_CA' : 'en_CA';
+    const currentLocale = isFrenchPath(pathname) ? 'fr_CA' : 'en_CA';
     const alternateLocale = currentLocale === 'fr_CA' ? 'en_CA' : 'fr_CA';
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', currentLocale);
     document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', alternateLocale);
@@ -67,5 +70,5 @@ export function usePageMeta(title: string, description?: string) {
     upsertLinkTag('alternate', 'en', `${PRODUCTION_ORIGIN}${enPath}`);
     upsertLinkTag('alternate', 'fr', `${PRODUCTION_ORIGIN}${frPath}`);
     upsertLinkTag('alternate', 'x-default', `${PRODUCTION_ORIGIN}${enPath}`);
-  }, [title, description]);
+  }, [title, description, pathname]);
 }

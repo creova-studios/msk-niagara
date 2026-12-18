@@ -833,18 +833,7 @@
   .btn-press:active { transform: scale(0.97); }
 
   /* ── HEADING ON DARK BACKGROUNDS ── */
-  .bg-\\[#0B4F5C\\] h1,
-  .bg-\\[#0B4F5C\\] h2,
-  .bg-\\[#0B4F5C\\] h3,
-  .bg-\\[#0B4F5C\\] h4,
-  .bg-\\[#0B4F5C\\] h5,
-  .bg-\\[#0B4F5C\\] h6,
-  [class*="bg-[#0B4F5C]"] h1,
-  [class*="bg-[#0B4F5C]"] h2,
-  [class*="bg-[#0B4F5C]"] h3,
-  [class*="bg-[#0B4F5C]"] h4,
-  [class*="bg-[#0B4F5C]"] h5,
-  [class*="bg-[#0B4F5C]"] h6 {
+  [class*="bg-[#0B4F5C]"] :is(h1, h2, h3, h4, h5, h6) {
     color: #FFFFFF !important;
   }
 

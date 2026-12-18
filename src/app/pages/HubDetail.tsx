@@ -68,7 +68,7 @@ export function HubDetail() {
         email: m.email,
         type: m.memberType,
         isHubLeader: m.isHubLeader,
-        image: urlForImage(m.image)?.width(200).height(200).url(),
+        image: urlForImage(m.image, 200, 200),
         bio: pickLocale(m.bio, language),
       })),
     [rawMembers, language]
@@ -90,7 +90,7 @@ export function HubDetail() {
     );
   }
 
-  const cover = urlForImage(rawHub.coverImage)?.width(1600).url();
+  const cover = urlForImage(rawHub.coverImage, 1600);
   const objectives = rawHub.objectives.map((o) => pickLocale(o, language));
   const projects = (rawHub.highlightProjects ?? []).map((p) => ({
     title: pickLocale(p.title, language),

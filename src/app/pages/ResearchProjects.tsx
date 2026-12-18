@@ -1,3 +1,4 @@
+import { publicAsset } from '../utils/publicAsset';
 import { sanitizeEmail, sanitizeUrl } from '../utils/security';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Link } from '../components/LocalizedLink';
@@ -189,11 +190,11 @@ export function ResearchProjects() {
         <div className="flex gap-3 pb-6 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl overflow-x-auto scroll-smooth snap-x snap-mandatory"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {[
-            { src: '/community/community-voice-speaking.jpg', caption: language === 'en' ? 'Community voice in research' : 'Voix communautaire dans la recherche', tag: language === 'en' ? 'Participatory' : 'Participatif' },
-            { src: '/community/health-literacy-symposium.jpg', caption: language === 'en' ? 'Health Literacy Hub — Symposium 2026' : 'Pôle Santé — Symposium 2026', tag: language === 'en' ? 'Health Literacy' : 'Santé' },
-            { src: '/community/symposium-participants-discussion.jpg', caption: language === 'en' ? 'Participants in table discussion' : 'Participants en discussion', tag: language === 'en' ? 'Community' : 'Communauté' },
-            { src: '/community/researchers-engaging.jpg', caption: language === 'en' ? 'Researchers and community connecting' : 'Chercheurs et communauté', tag: language === 'en' ? 'Engagement' : 'Engagement' },
-            { src: '/community/community-laughter-connection.jpg', caption: language === 'en' ? 'Real human connection at the core' : 'Connexion humaine au cœur', tag: language === 'en' ? 'Connection' : 'Connexion' },
+            { src: publicAsset('/community/community-voice-speaking.jpg'), caption: language === 'en' ? 'Community voice in research' : 'Voix communautaire dans la recherche', tag: language === 'en' ? 'Participatory' : 'Participatif' },
+            { src: publicAsset('/community/health-literacy-symposium.jpg'), caption: language === 'en' ? 'Health Literacy Hub — Symposium 2026' : 'Pôle Santé — Symposium 2026', tag: language === 'en' ? 'Health Literacy' : 'Santé' },
+            { src: publicAsset('/community/symposium-participants-discussion.jpg'), caption: language === 'en' ? 'Participants in table discussion' : 'Participants en discussion', tag: language === 'en' ? 'Community' : 'Communauté' },
+            { src: publicAsset('/community/researchers-engaging.jpg'), caption: language === 'en' ? 'Researchers and community connecting' : 'Chercheurs et communauté', tag: language === 'en' ? 'Engagement' : 'Engagement' },
+            { src: publicAsset('/community/community-laughter-connection.jpg'), caption: language === 'en' ? 'Real human connection at the core' : 'Connexion humaine au cœur', tag: language === 'en' ? 'Connection' : 'Connexion' },
           ].map((photo, i) => (
             <div key={i} className="group relative flex-shrink-0 w-56 h-40 snap-start overflow-hidden rounded-2xl cursor-pointer">
               <img

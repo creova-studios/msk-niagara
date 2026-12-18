@@ -1,10 +1,11 @@
+import { publicAsset } from '../utils/publicAsset';
 import { Link } from './LocalizedLink';
 import { Logo } from './Logo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ArrowUpRight } from 'lucide-react';
 
-const sshrcLogo = '/c9c77bb67634af21353fb8f536aed3347c90330c.png';
-const brockLogo = '/6a2d35fb10f25faa07b97ffff38a76f184734ae4.png';
+const sshrcLogo = publicAsset('/c9c77bb67634af21353fb8f536aed3347c90330c.png');
+const brockLogo = publicAsset('/6a2d35fb10f25faa07b97ffff38a76f184734ae4.png');
 
 export function Footer() {
   const { t, language } = useLanguage();

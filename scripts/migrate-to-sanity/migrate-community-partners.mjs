@@ -1,6 +1,4 @@
-import { client } from './client.mjs';
-import { uploadPublicImage } from './uploadImage.mjs';
-
+import { runMigration } from './runMigration.mjs';
 // Source of truth: src/app/pages/Community.tsx `organizations` array (22
 // orgs), cross-referenced against src/app/pages/Partners.tsx and
 // Partnership.tsx, which both reuse a subset of these same 6 institutional
@@ -60,8 +58,8 @@ function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-async function run() {
-  console.log(`Migrating ${organizations.length} community partners + SSHRC...`);
+export async function migrate({ writeDocument, uploadPublicImage, log = () => {} }) {
+  log(`Migrating ${organizations.length} community partners + SSHRC...`);
   let i = 0;
   for (const org of organizations) {
     i += 1;
@@ -84,12 +82,12 @@ async function run() {
       showOn,
       ...(logo ? { logo } : {}),
     };
-    await client.createOrReplace(doc);
-    console.log(`✓ [${i}/${organizations.length}] ${org.name} (showOn: ${showOn.join(', ')})`);
+    await writeDocument(doc);
+    log(`✓ [${i}/${organizations.length}] ${org.name} (showOn: ${showOn.join(', ')})`);
   }
 
   const sshrcLogo = await uploadPublicImage(sshrc.logo);
-  await client.createOrReplace({
+  await writeDocument({
     _id: `communityPartner-${slugify(sshrc.name)}`,
     _type: 'communityPartner',
     name: { en: sshrc.name, fr: sshrc.nameFr },
@@ -98,11 +96,8 @@ async function run() {
     showOn: sshrc.showOn,
     ...(sshrcLogo ? { logo: sshrcLogo } : {}),
   });
-  console.log(`✓ ${sshrc.name}`);
-  console.log('Done.');
+  log(`✓ ${sshrc.name}`);
+  log('Done.');
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

@@ -1,6 +1,4 @@
-import { client } from './client.mjs';
-import { uploadPublicImage } from './uploadImage.mjs';
-
+import { runMigration } from './runMigration.mjs';
 // Hub name variants across Media.tsx don't exactly match the canonical
 // "X and Y Hub" strings used elsewhere (uses "&" instead of "and", and
 // sometimes drops "Hub") — normalize by matching on a keyword instead.
@@ -39,13 +37,13 @@ function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-async function run() {
-  console.log(`Migrating ${photos.length} photos, ${videos.length} videos, ${annualReports.length} annual reports...`);
+export async function migrate({ writeDocument, uploadPublicImage, log = () => {} }) {
+  log(`Migrating ${photos.length} photos, ${videos.length} videos, ${annualReports.length} annual reports...`);
 
   for (const p of photos) {
     const thumbnail = await uploadPublicImage(p.thumbnail);
     const hubSlug = hubSlugFor(p.hub);
-    await client.createOrReplace({
+    await writeDocument({
       _id: `mediaPhoto-${slugify(p.title)}`,
       _type: 'mediaPhoto',
       title: { en: p.title, fr: p.titleFr },
@@ -58,13 +56,13 @@ async function run() {
       aspect: p.aspect,
       ...(thumbnail ? { thumbnail } : {}),
     });
-    console.log(`✓ photo: ${p.title}`);
+    log(`✓ photo: ${p.title}`);
   }
 
   for (const v of videos) {
     const thumbnail = await uploadPublicImage(v.thumbnail);
     const hubSlug = hubSlugFor(v.hub);
-    await client.createOrReplace({
+    await writeDocument({
       _id: `mediaVideo-${slugify(v.title)}`,
       _type: 'mediaVideo',
       title: { en: v.title, fr: v.titleFr },
@@ -77,11 +75,11 @@ async function run() {
       description: { en: v.description, fr: v.descriptionFr },
       ...(thumbnail ? { thumbnail } : {}),
     });
-    console.log(`✓ video: ${v.title}`);
+    log(`✓ video: ${v.title}`);
   }
 
   for (const r of annualReports) {
-    await client.createOrReplace({
+    await writeDocument({
       _id: `annualReport-${r.year.replace(/[^0-9]/g, '-')}`,
       _type: 'annualReport',
       year: r.year,
@@ -98,13 +96,10 @@ async function run() {
       })),
       // no `file` — downloadUrl in the source is a placeholder '#', no real PDF exists in the repo
     });
-    console.log(`✓ report: ${r.title}`);
+    log(`✓ report: ${r.title}`);
   }
 
-  console.log('Done.');
+  log('Done.');
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

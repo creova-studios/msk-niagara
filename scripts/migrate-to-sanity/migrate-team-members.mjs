@@ -1,6 +1,4 @@
-import { client } from './client.mjs';
-import { uploadPublicImage } from './uploadImage.mjs';
-
+import { runMigration } from './runMigration.mjs';
 const HUB_SLUG = {
   'Childhood and Growing Up Hub': 'childhood',
   'Health Literacy Hub': 'health',
@@ -68,8 +66,8 @@ function slugify(name) {
     .replace(/(^-|-$)/g, '');
 }
 
-async function run() {
-  console.log(`Migrating ${members.length} team members...`);
+export async function migrate({ writeDocument, uploadPublicImage, log = () => {} }) {
+  log(`Migrating ${members.length} team members...`);
   let i = 0;
   for (const m of members) {
     i += 1;
@@ -92,13 +90,10 @@ async function run() {
       ...(image ? { image } : {}),
       ...(m.order ? { order: m.order } : {}),
     };
-    await client.createOrReplace(doc);
-    console.log(`✓ [${i}/${members.length}] ${m.name}`);
+    await writeDocument(doc);
+    log(`✓ [${i}/${members.length}] ${m.name}`);
   }
-  console.log('Done.');
+  log('Done.');
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

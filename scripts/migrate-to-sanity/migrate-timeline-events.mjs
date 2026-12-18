@@ -1,5 +1,4 @@
-import { client } from './client.mjs';
-
+import { runMigration } from './runMigration.mjs';
 // Source of truth: src/app/pages/Timeline.tsx `allEvents` array.
 const events = [
   {
@@ -43,8 +42,8 @@ const events = [
   },
 ];
 
-async function run() {
-  console.log(`Migrating ${events.length} timeline events...`);
+export async function migrate({ writeDocument, log = () => {} }) {
+  log(`Migrating ${events.length} timeline events...`);
   for (const e of events) {
     const doc = {
       _id: `timelineEvent-${e.dateValue}`,
@@ -59,13 +58,10 @@ async function run() {
       ...(e.registrationUrl ? { registrationUrl: e.registrationUrl } : {}),
       isFeatured: !!e.isFeatured,
     };
-    await client.createOrReplace(doc);
-    console.log(`✓ ${e.titleEn} (${e.dateValue})`);
+    await writeDocument(doc);
+    log(`✓ ${e.titleEn} (${e.dateValue})`);
   }
-  console.log('Done.');
+  log('Done.');
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await runMigration(import.meta.url, migrate);

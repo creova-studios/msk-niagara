@@ -1,3 +1,4 @@
+import { publicAsset } from '../utils/publicAsset';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -219,7 +220,7 @@ export function Timeline() {
                 {/* Photo panel — real symposium image */}
                 <div className="relative lg:w-56 xl:w-64 flex-shrink-0 overflow-hidden">
                   <img
-                    src="/community/health-literacy-symposium.jpg"
+                    src={publicAsset('/community/health-literacy-symposium.jpg')}
                     alt="MSK/MSM Symposium June 19 2026 — Health Literacy Hub presentation"
                     className="w-full h-40 lg:h-full object-cover object-top"
                   />

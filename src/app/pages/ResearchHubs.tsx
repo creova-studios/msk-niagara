@@ -10,6 +10,7 @@
  * always Ochre / Sage / Terracotta as specified in the brand guide.
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo } from 'react';
 import { ArrowRight, Building2, GraduationCap, Heart, HeartPulse, Shield, UserPlus, Users } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -41,7 +42,7 @@ export function ResearchHubs() {
         id: hub.slug,
         key: hubKeyFor(hub.slug),
         name: language === 'fr' ? hub.name.fr : hub.name.en,
-        image: urlForImage(hub.coverImage)?.width(800).height(500).url(),
+        image: urlForImage(hub.coverImage, 800, 500),
         description: language === 'fr' ? hub.description.fr : hub.description.en,
         members: hub.memberCount ?? 0,
         projects: hub.projectCount ?? 0,
@@ -94,7 +95,7 @@ export function ResearchHubs() {
       {/* ── HERO ── */}
       <section className="relative isolate overflow-hidden bg-ink py-20 md:py-28">
         <img
-          src="/community/health-literacy-symposium.jpg"
+          src={publicAsset('/community/health-literacy-symposium.jpg')}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40"

@@ -1,3 +1,4 @@
+import { publicAsset } from '../utils/publicAsset';
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Heart, ShieldCheck, ArrowRight, CheckCircle2, Lock } from 'lucide-react';
@@ -237,7 +238,7 @@ export function Donate() {
             <Card className="border-0 shadow-lg bg-[#132A35] text-white overflow-hidden">
               <div className="h-40 w-full overflow-hidden relative">
                 <img 
-                  src="/media/donate-community-support.jpg"
+                  src={publicAsset('/media/donate-community-support.jpg')}
                   alt={language === 'en' ? 'Community connection and support' : 'Connexion communautaire et soutien'}
                   className="w-full h-full object-cover opacity-85"
                 />

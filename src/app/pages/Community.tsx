@@ -6,6 +6,7 @@
  * cards with a rotating brand-accent bar, and the Partner With Us band.
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo, useState } from 'react';
 import { ExternalLink, Mail, MapPin, Search, Tag, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -48,7 +49,7 @@ export function Community() {
         contact: org.contact ?? '',
         category: org.category ?? '',
         location: org.location ?? '',
-        logo: urlForImage(org.logo)?.width(300).url(),
+        logo: urlForImage(org.logo, 300),
       })),
     [rawOrganizations]
   );
@@ -87,7 +88,7 @@ export function Community() {
       {/* ── HERO ── */}
       <section className="relative isolate overflow-hidden bg-teal-600 py-20 md:py-24">
         <img
-          src="/community/community-voice-speaking.jpg"
+          src={publicAsset('/community/community-voice-speaking.jpg')}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30"

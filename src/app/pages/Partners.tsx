@@ -6,6 +6,7 @@
  * partner columns (Community / Academic / Funding) and the registry form.
  */
 
+import { publicAsset } from '../utils/publicAsset';
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, BookOpen, Landmark, Send, Users } from 'lucide-react';
 import { sanitizeUrl } from '../utils/security';
@@ -77,7 +78,7 @@ export function Partners() {
       const entry: Partner = {
         name: en ? p.name.en : p.name.fr,
         url: p.website ?? '#',
-        logo: urlForImage(p.logo)?.width(240).url() ?? null,
+        logo: urlForImage(p.logo, 240) ?? null,
       };
       if (p.category === 'funder') buckets.funding.push(entry);
       else if (p.category === 'research') buckets.academic.push(entry);
@@ -147,7 +148,7 @@ export function Partners() {
       {/* ── HERO ── */}
       <header className="relative isolate overflow-hidden bg-teal-600 py-14 md:py-20">
         <img
-          src="/community/researcher-greeting-attendees.jpg"
+          src={publicAsset('/community/researcher-greeting-attendees.jpg')}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30"

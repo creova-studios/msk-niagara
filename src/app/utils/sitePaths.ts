@@ -1,0 +1,16 @@
+export const sitePaths = {
+  home: '/',
+  partnership: '/about/partnership',
+  hubs: '/about/hubs',
+  hub: '/about/hubs/:hubId',
+  members: '/about/members',
+  partners: '/partners',
+  projects: '/research/projects',
+  knowledge: '/research/knowledge',
+  community: '/community',
+  timeline: '/timeline',
+  privacy: '/privacy-policy',
+  help: '/help',
+  media: '/media',
+  donate: '/donate',
+} as const;
